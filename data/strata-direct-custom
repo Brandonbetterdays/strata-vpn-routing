@@ -1734,6 +1734,9 @@ domain:idecosoftware.ru
 domain:myoffice.ru
 domain:qiwi.com
 
+# Utopy (utopy.ai) — российский агрегатор нейросетей на российском хостинге, через VPN перестал работать (просьба клиента 14.12.2026)
+domain:utopy.ai
+
 # Сервисы определения IP — напрямую: приложения банков и маркетплейсов проверяют через них, включён ли VPN
 domain:2ip.ru
 domain:2ip.io
