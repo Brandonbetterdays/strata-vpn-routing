@@ -86,7 +86,8 @@
           "domain:yastatic.net",
           "domain:yastat.net",
           "domain:yandex.net",
-          "domain:yandexcloud.net"
+          "domain:yandexcloud.net",
+          "domain:utopy.ai"
         ],
         "skipFallback": true
       },
@@ -143,7 +144,8 @@
           "domain:yastatic.net",
           "domain:yastat.net",
           "domain:yandex.net",
-          "domain:yandexcloud.net"
+          "domain:yandexcloud.net",
+          "domain:utopy.ai"
         ],
         "outboundTag": "DIRECT"
       },
