@@ -1,4 +1,4 @@
-strata-vpn-routing @ dbc630a
-v2fly/domain-list-community @ af72661 2026-12-10
+strata-vpn-routing @ a28a62c
+v2fly/domain-list-community @ 2d2a608 2026-12-14
 hydraponique/roscomvpn-geosite @ aa059fc 2026-12-05
-Loyalsoldier/geoip @ 879efbf 2026-12-07
+Loyalsoldier/geoip @ e1c7dda 2026-12-11

@@ -2960,6 +2960,7 @@ domain:usa-beatsbydreheadphonesonsale.net
 domain:userapi.com
 domain:userpxt.io
 domain:usocial.pro
+domain:utopy.ai
 domain:uwpcommunitytoolkit.com
 domain:v-has.com
 domain:valve.net
