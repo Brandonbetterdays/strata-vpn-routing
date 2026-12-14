@@ -75,14 +75,15 @@ jobs:
         run: |
           set -euo pipefail
           changed=0
-          for f in geosite.dat geoip.dat strata-profile.json; do
+          cp profile/subscription-template.json out/subscription-template.json
+          for f in geosite.dat geoip.dat strata-profile.json subscription-template.json; do
             cmp -s "out/$f" "published/$f" || changed=1
           done
           if [ "$changed" = 0 ]; then echo "No changes — nothing to publish"; exit 0; fi
           TAG=$(date -u +%Y%m%d%H%M)
           rm -rf published/lists
           cp -a out/geosite.dat out/geoip.dat out/sha256sums.txt out/SOURCES.txt \
-                out/strata-profile.json out/happ.txt out/incy.txt out/lists published/
+                out/strata-profile.json out/subscription-template.json out/happ.txt out/incy.txt out/lists published/
           cd published
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
