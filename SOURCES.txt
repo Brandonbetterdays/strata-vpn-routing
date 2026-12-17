@@ -1,4 +1,4 @@
 strata-vpn-routing @ acf46a8
-v2fly/domain-list-community @ 42cf869 2026-12-14
+v2fly/domain-list-community @ 345470d 2026-12-16
 hydraponique/roscomvpn-geosite @ aa059fc 2026-12-05
 Loyalsoldier/geoip @ e1c7dda 2026-12-11
