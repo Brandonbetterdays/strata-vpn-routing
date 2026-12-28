@@ -69,13 +69,12 @@ jobs:
       - name: Validate (geo codes, sizes, xray run -test)
         run: |
           python3 scripts/validate.py out out/strata-profile.json --xray .xray/xray \
-            --template profile/subscription-template.json --previous published
+            --template out/subscription-template.json --previous published
 
       - name: Publish only if something changed
         run: |
           set -euo pipefail
           changed=0
-          cp profile/subscription-template.json out/subscription-template.json
           for f in geosite.dat geoip.dat strata-profile.json subscription-template.json; do
             cmp -s "out/$f" "published/$f" || changed=1
           done

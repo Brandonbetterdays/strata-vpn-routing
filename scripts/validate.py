@@ -19,9 +19,12 @@ import argparse, json, os, re, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geodat import entries  # noqa: E402
 
-MIN = {"geosite": {"STRATA-DIRECT": 1000, "STRATA-TUNNEL": 300, "STRATA-ADS": 100,
+MIN = {"geosite": {"STRATA-DIRECT": 600, "STRATA-TUNNEL": 300, "STRATA-ADS": 100,
                    "STRATA-BLOCK": 100, "PRIVATE": 10},
        "geoip": {"DIRECT": 5000, "RU": 5000, "PRIVATE": 5}}
+# One-off intentional shrink (28.12.2026: foreign services removed from direct). Skips the 30% check only while
+# the published file still has exactly this many entries, so it expires by itself with the first new release.
+ALLOWED_SHRINK = {("geosite", "STRATA-DIRECT"): 3340}
 REF = re.compile(r"\b(geosite|geoip):([A-Za-z0-9!@._-]+)")
 
 ap = argparse.ArgumentParser()
@@ -61,7 +64,8 @@ if a.previous:
         if os.path.exists(p):
             old = entries(p)
             for code in {c for k, c in used if k == kind}:
-                if old.get(code) and have[kind].get(code, 0) < 0.7 * old[code]:
+                if (old.get(code) and old[code] != ALLOWED_SHRINK.get((kind, code))
+                        and have[kind].get(code, 0) < 0.7 * old[code]):
                     problems.append(f"{kind}:{code} shrank {old[code]} -> {have[kind].get(code, 0)} (> 30%)")
 
 

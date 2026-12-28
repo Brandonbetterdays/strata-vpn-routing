@@ -26,11 +26,11 @@
 
 ```
 data/                       списки доменов (формат v2fly domain-list-community)
-  strata-direct             БЕЗ VPN  = strata-direct-custom + strata-cdn + российские категории roscomvpn
+  strata-direct             БЕЗ VPN  = strata-direct-custom, -verified + category-ru, whitelist − scripts/direct-exclude.txt
   strata-tunnel             ЧЕРЕЗ VPN = strata-tunnel-custom + category-geoblock-ru, youtube, telegram, github, …
   strata-ads                БЛОК     = strata-ads-custom + category-ads
   strata-block              БЛОК     = torrent + win-spy
-  *-custom, strata-cdn      ВАШИ списки — правьте их
+  *-custom, *-verified      ВАШИ списки — правьте их
 geoip/
   config.json               direct = российские IP (Loyalsoldier/geoip) + direct-custom.txt − direct-exclude.txt
 profile/
@@ -66,8 +66,8 @@ scripts/                    build.sh · make_profile.py · validate.py
 
 Клиенты получают из подписки JSON-конфиг по шаблону PasarGuard (таблица `client_templates`), и в нём **своя**
 маршрутизация (`domain:ru`, `domain:su`, Яндекс и др.), не geosite профиля. Поэтому российский сайт не из зоны .ru/.su
-добавляется в **два** места: `data/strata-direct-custom` (профиль Happ/Incy) и оба списка доменов в
-`profile/subscription-template.json`.
+добавляется в `data/strata-direct-verified`: он попадает и в профиль Happ/Incy, и при сборке в оба списка
+доменов шаблона. Что не должно идти напрямую, записывается в `scripts/direct-exclude.txt`.
 
 Сборка публикует проверенный шаблон в `release/subscription-template.json`. На сервере панели его забирает
 `scripts/sync-panel-template.sh` (cron) и обновляет шаблон через API панели (`PUT /api/client_template/{id}`,
