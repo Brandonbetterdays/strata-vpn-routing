@@ -40,6 +40,7 @@ for f in "$ROOT"/data/*; do   # ours must not silently replace an upstream list
   [ -e "$WORK/community/data/$n" ] && { echo "name clash with upstream list: $n" >&2; exit 1; }
   cp "$f" "$WORK/community/data/$n"
 done
+python3 "$ROOT/scripts/apply_direct.py" "$WORK/community/data" "$OUT"
 (cd "$WORK/community" && go run ./ -datapath=./data -outputdir="$OUT" -outputname=geosite.dat \
    -exportlists=strata-direct,strata-tunnel,strata-ads,strata-block,private)
 mkdir -p "$OUT/lists"; mv "$OUT"/*.txt "$OUT/lists/" 2>/dev/null || true
